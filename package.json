@@ -1,12 +1,12 @@
 {
-  name ai-to-docx-converter,
-  version 1.0.0,
-  description Convert AI text to DOCX with Pandoc,
-  main server.js,
-  scripts {
-    start node server.js
+  "name": "ai-to-docx-converter",
+  "version": "1.1.0",
+  "description": "Convert AI Markdown & LaTeX text to Word DOCX with Pandoc",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
   },
-  engines {
-    node 16.x
+  "engines": {
+    "node": ">=18.0.0"
   }
 }

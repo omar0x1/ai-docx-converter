@@ -46,11 +46,12 @@ nav{position:sticky;top:0;z-index:200;backdrop-filter:blur(24px);background:rgba
 .hero h1 .hl{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 .hero-sub{color:var(--muted);font-size:1rem;line-height:1.65;max-width:480px;margin:0 auto 1.5rem;}
 
-.server-banner{position:relative;z-index:1;max-width:920px;margin:0 auto 1.2rem;padding:0 1rem;}
+.server-banner{position:relative;z-index:1;max-width:960px;margin:0 auto 1.2rem;padding:0 1rem;}
 .banner{display:flex;align-items:center;gap:.75rem;padding:.7rem 1.1rem;border-radius:12px;font-size:.82rem;border:1px solid;}
 .banner.info{background:rgba(108,99,255,.08);border-color:rgba(108,99,255,.2);color:var(--muted);}
 .banner.ok{background:rgba(67,233,123,.08);border-color:rgba(67,233,123,.22);color:#43e97b;}
 .banner.err{background:rgba(255,101,132,.08);border-color:rgba(255,101,132,.22);color:var(--accent2);}
+.banner a{color:inherit;text-decoration:underline;}
 .banner-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
 .dot-pulse{animation:pulse 1.5s ease-in-out infinite;}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
@@ -60,9 +61,9 @@ nav{position:sticky;top:0;z-index:200;backdrop-filter:blur(24px);background:rgba
 .step-n{width:18px;height:18px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;color:#fff;flex-shrink:0;}
 .step strong{color:var(--text);}
 
-.converter{position:relative;z-index:1;max-width:920px;margin:0 auto 3.5rem;padding:0 1rem;}
+.converter{position:relative;z-index:1;max-width:960px;margin:0 auto 3.5rem;padding:0 1rem;}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);}
-.card-header{display:flex;align-items:center;gap:.6rem;padding:.85rem 1.25rem;border-bottom:1px solid var(--border);background:var(--surface2);}
+.card-header{display:flex;align-items:center;gap:.6rem;padding:.85rem 1.25rem;border-bottom:1px solid var(--border);background:var(--surface2);flex-wrap:wrap;}
 .dot{width:10px;height:10px;border-radius:50%;}
 .dr{background:#ff5f57;}.dy{background:#ffbd2e;}.dg{background:#28ca41;}
 .card-title{font-size:.78rem;color:var(--muted);font-weight:500;margin-left:.2rem;}
@@ -73,34 +74,37 @@ nav{position:sticky;top:0;z-index:200;backdrop-filter:blur(24px);background:rgba
 .fmt-btn:hover{border-color:var(--border);color:var(--text);background:var(--surface3);}
 .fmt-sep{width:1px;height:16px;background:var(--border);margin:0 .15rem;}
 
-.editor-area{display:grid;grid-template-columns:1fr 1fr;min-height:400px;}
-@media(max-width:640px){.editor-area{grid-template-columns:1fr;}}
-.pane{display:flex;flex-direction:column;}
+.editor-area{display:grid;grid-template-columns:1fr 1fr;min-height:420px;}
+@media(max-width:720px){.editor-area{grid-template-columns:1fr;}}
+.pane{display:flex;flex-direction:column;position:relative;}
 .pane:first-child{border-right:1px solid var(--border);}
+.pane.drag-over{outline:2px dashed var(--accent);outline-offset:-4px;background:rgba(108,99,255,.04);}
 .pane-header{padding:.55rem 1rem;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;}
-.stats{display:flex;gap:.6rem;font-size:.68rem;font-weight:400;flex-wrap:wrap;}
+.stats{display:flex;gap:.6rem;font-size:.68rem;font-weight:400;flex-wrap:wrap;align-items:center;}
 .stat{color:var(--muted2);}.stat span{color:var(--muted);font-weight:500;}
-textarea{flex:1;background:transparent;border:none;outline:none;resize:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.875rem;line-height:1.8;padding:1rem;min-height:330px;}
+textarea{flex:1;background:transparent;border:none;outline:none;resize:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.875rem;line-height:1.8;padding:1rem;min-height:350px;}
 textarea::placeholder{color:var(--muted2);}
 
-#preview-pane{flex:1;padding:1rem 1.2rem;overflow-y:auto;min-height:330px;font-size:.875rem;line-height:1.8;}
+#preview-pane{flex:1;padding:1rem 1.2rem;overflow-y:auto;min-height:350px;max-height:580px;font-size:.875rem;line-height:1.8;}
 #preview-pane h1,#preview-pane h2,#preview-pane h3,#preview-pane h4{font-family:'Syne',sans-serif;margin:1em 0 .3em;color:var(--text);}
 #preview-pane h1{font-size:1.5rem;}#preview-pane h2{font-size:1.2rem;}#preview-pane h3{font-size:1rem;}
 #preview-pane p{margin-bottom:.55em;color:var(--muted);}
+#preview-pane a{color:var(--accent-hi);text-decoration:underline;}
 #preview-pane strong{color:var(--text);font-weight:600;}
 #preview-pane em{font-style:italic;}
 #preview-pane s{text-decoration:line-through;color:var(--muted2);}
 #preview-pane code{background:var(--math-bg);border:1px solid rgba(108,99,255,.18);padding:1px 5px;border-radius:4px;font-size:.8em;font-family:'Courier New',monospace;color:var(--math-color);}
-#preview-pane pre{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;padding:.85rem;overflow-x:auto;margin:.6em 0;}
+#preview-pane pre{background:var(--code-bg);border:1px solid var(--border);border-radius:10px;padding:.85rem;overflow-x:auto;margin:.6em 0;direction:ltr;text-align:left;}
 #preview-pane pre code{background:none;border:none;padding:0;font-size:.8rem;color:var(--accent3);}
 #preview-pane ul,#preview-pane ol{margin:.3em 0 .6em 1.4em;color:var(--muted);}
 #preview-pane li{margin-bottom:.2em;}
 #preview-pane blockquote{border-left:3px solid var(--accent);padding-left:.85rem;color:var(--muted);font-style:italic;margin:.5em 0;}
+[dir="rtl"] #preview-pane blockquote{border-left:none;border-right:3px solid var(--accent);padding-left:0;padding-right:.85rem;}
 #preview-pane table{width:100%;border-collapse:collapse;margin:.6em 0;font-size:.82rem;}
 #preview-pane th,#preview-pane td{border:1px solid var(--border);padding:.4em .75em;}
 #preview-pane th{background:var(--surface2);font-weight:600;color:var(--text);}
 #preview-pane hr{border:none;border-top:1px solid var(--border);margin:.8em 0;}
-#preview-pane .katex-block-wrap{display:block;margin:.8em 0;padding:.6em 1em;background:var(--math-bg);border-radius:8px;border-left:3px solid var(--accent);overflow-x:auto;text-align:center;}
+#preview-pane .katex-block-wrap{display:block;margin:.8em 0;padding:.6em 1em;background:var(--math-bg);border-radius:8px;border-left:3px solid var(--accent);overflow-x:auto;text-align:center;direction:ltr;}
 
 .empty-state{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;color:var(--muted2);font-size:.8rem;text-align:center;padding:2rem;}
 
@@ -109,13 +113,18 @@ textarea::placeholder{color:var(--muted2);}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;}
 .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted);}
 .btn-ghost:hover:not(:disabled){border-color:var(--border-hi);color:var(--text);}
-.btn-accent{background:var(--accent);color:#fff;box-shadow:0 0 18px rgba(108,99,255,.35);}
-.btn-accent:hover:not(:disabled){background:var(--accent-hi);transform:translateY(-1px);}
 .btn-green{background:linear-gradient(135deg,#43e97b,#38f9d7);color:#0a2010;font-weight:600;}
 .btn-green:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 0 22px rgba(67,233,123,.4);}
 .btn-red{background:rgba(255,101,132,.12);border:1px solid rgba(255,101,132,.25);color:var(--accent2);}
 .btn-red:hover:not(:disabled){background:rgba(255,101,132,.22);}
 .status-pill{margin-left:auto;font-size:.72rem;color:var(--muted);background:var(--surface3);border-radius:100px;padding:.2rem .7rem;transition:all .3s;}
+
+.export-opts{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;}
+.opt-input,.opt-select{background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:inherit;font-size:.78rem;padding:.4rem .6rem;outline:none;transition:border-color .15s;}
+.opt-input{width:130px;}
+.opt-input:focus,.opt-select:focus{border-color:var(--accent);}
+.opt-check{display:inline-flex;align-items:center;gap:.35rem;font-size:.76rem;color:var(--muted);cursor:pointer;user-select:none;padding:.35rem .55rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);}
+.opt-check input{accent-color:var(--accent);cursor:pointer;}
 
 .sample-btn{background:none;border:none;color:var(--accent);font-family:inherit;font-size:.68rem;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:0;}
 .sample-btn:hover{color:var(--accent-hi);}
@@ -123,8 +132,6 @@ textarea::placeholder{color:var(--muted2);}
 .toast{position:fixed;bottom:1.75rem;right:1.75rem;z-index:999;background:var(--surface2);border:1px solid var(--border-hi);border-radius:12px;padding:.65rem 1.1rem;font-size:.82rem;color:var(--text);display:flex;align-items:center;gap:.5rem;box-shadow:0 8px 32px rgba(0,0,0,.4);transform:translateY(80px) scale(.95);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none;}
 .toast.show{transform:translateY(0) scale(1);opacity:1;}
 .toast-dot{width:7px;height:7px;border-radius:50%;background:var(--accent3);flex-shrink:0;}
-
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
 </style>
 </head>
 <body>
@@ -135,14 +142,14 @@ textarea::placeholder{color:var(--muted2);}
 <nav>
   <div class="logo">AI → DOCX <span class="logo-pill">PANDOC</span></div>
   <div class="nav-right">
-    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+    <button class="theme-btn" id="theme-btn" title="Toggle theme" onclick="toggleTheme()">🌙</button>
   </div>
 </nav>
 
 <div class="hero">
   <div class="hero-tag">✦ ChatGPT · Claude · DeepSeek · Gemini · Perplexity</div>
   <h1>Convert <span class="hl">AI Output</span><br>to Word DOCX</h1>
-  <p class="hero-sub">Paste text from any AI assistant. Get a perfectly formatted .docx with real Word-native math equations, code, tables, and more.</p>
+  <p class="hero-sub">Paste text from any AI assistant or drop a Markdown file. Get a formatted .docx with real Word-native math equations, code, tables, and RTL/LTR support.</p>
 </div>
 
 <div class="server-banner">
@@ -186,19 +193,21 @@ textarea::placeholder{color:var(--muted2);}
     </div>
 
     <div class="editor-area">
-      <div class="pane">
+      <div class="pane" id="input-pane">
         <div class="pane-header">
           Input
           <div class="stats">
             <span class="stat">W:<span id="wc"> 0</span></span>
             <span class="stat">C:<span id="cc"> 0</span></span>
             <span class="stat">L:<span id="lc"> 0</span></span>
+            <input type="file" id="file-input" accept=".md,.markdown,.txt" style="display:none" onchange="handleFileSelect(event)">
+            <button class="sample-btn" onclick="document.getElementById('file-input').click()">Open .md</button>
             <button class="sample-btn" onclick="loadSample()">Load sample</button>
           </div>
         </div>
-        <textarea id="inp" placeholder="Paste AI text here…&#10;&#10;Math formats supported:&#10;• $inline$  and  $$display$$&#10;• \(inline\)  and  \[display\]&#10;• [ bare brackets ] on their own line" oninput="onInput()" onkeydown="onTab(event)"></textarea>
+        <textarea id="inp" placeholder="Paste AI text here or drop a .md/.txt file…&#10;&#10;Math formats supported:&#10;• $inline$  and  $$display$$&#10;• \(inline\)  and  \[display\]&#10;• [ bare brackets ] on their own line&#10;&#10;Tip: Press Ctrl+Enter to download DOCX" oninput="onInput()" onkeydown="onKeyDown(event)"></textarea>
       </div>
-      <div class="pane">
+      <div class="pane" id="preview-wrapper">
         <div class="pane-header">
           Live Preview
           <div class="stats">
@@ -217,6 +226,17 @@ textarea::placeholder{color:var(--muted2);}
     <div class="card-footer">
       <button class="btn btn-red" onclick="clearAll()">✕ Clear</button>
       <button class="btn btn-ghost" onclick="copyInput()">⎘ Copy Input</button>
+      <div class="export-opts">
+        <input class="opt-input" id="filename-input" type="text" value="ai-output" title="Output filename (.docx)" placeholder="Filename">
+        <select class="opt-select" id="dir-select" title="Document text direction" onchange="onDirectionChange()">
+          <option value="ltr">LTR (English)</option>
+          <option value="rtl">RTL (Arabic)</option>
+          <option value="auto">Auto</option>
+        </select>
+        <label class="opt-check" title="Include Table of Contents">
+          <input type="checkbox" id="toc-check"> TOC
+        </label>
+      </div>
       <button class="btn btn-green" id="dl-btn" onclick="downloadDocx()">↓ Download DOCX</button>
       <span class="status-pill" id="pill">Ready</span>
     </div>
@@ -226,7 +246,7 @@ textarea::placeholder{color:var(--muted2);}
 <div class="toast" id="toast"><div class="toast-dot"></div><span id="toast-msg">Done!</span></div>
 
 <script>
-const SERVER = 'http://127.0.0.1:7821';
+const SERVER = window.location.protocol === 'file:' ? 'http://127.0.0.1:7821' : window.location.origin;
 
 // ── Server health check ──
 async function checkServer() {
@@ -235,211 +255,288 @@ async function checkServer() {
   const msg    = document.getElementById('banner-msg');
   const btn    = document.getElementById('dl-btn');
   try {
-    const r = await fetch(SERVER, { method: 'GET', signal: AbortSignal.timeout(2000) });
-    if (r.ok) {
+    const r = await fetch(SERVER + '/status', { method: 'GET', signal: AbortSignal.timeout(3000) });
+    const data = await r.json().catch(() => ({}));
+    if (r.ok && data.ok) {
       banner.className = 'banner ok';
       dot.style.background = '#43e97b'; dot.className = 'banner-dot';
       msg.textContent = '✅ Server connected — Pandoc engine ready. Math will render perfectly in Word.';
       btn.disabled = false;
       return true;
     }
-  } catch(e) {}
-  banner.className = 'banner err';
-  dot.style.background = '#ff6584'; dot.className = 'banner-dot';
-  msg.innerHTML = '⚠️ Server not running. Start it: <code style="background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">node server.js</code> in the converter folder, then refresh.';
-  btn.disabled = true;
-  return false;
+    banner.className = 'banner err';
+    dot.style.background = '#ff6584'; dot.className = 'banner-dot';
+    msg.innerHTML = '⚠️ Server is up, but <strong>Pandoc was not found</strong>. Check <a href="' + SERVER + '/diagnose" target="_blank">/diagnose</a>.';
+    btn.disabled = true;
+    return false;
+  } catch (e) {
+    banner.className = 'banner err';
+    dot.style.background = '#ff6584'; dot.className = 'banner-dot';
+    msg.innerHTML = '⚠️ Server not running. Start it: <code style="background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px">node server.js</code> in the converter folder, then refresh.';
+    btn.disabled = true;
+    return false;
+  }
 }
 checkServer();
 
 // ── Theme ──
-function toggleTheme(){
-  const d=document.documentElement,dk=d.getAttribute('data-theme')==='dark';
-  d.setAttribute('data-theme',dk?'light':'dark');
-  document.getElementById('theme-btn').textContent=dk?'☀️':'🌙';
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('theme-btn').textContent = theme === 'dark' ? '🌙' : '☀️';
+}
+function toggleTheme() {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('ai_docx_theme', next); } catch (_) {}
 }
 
 // ── Toast ──
-function toast(msg,col){
-  const el=document.getElementById('toast');
-  el.querySelector('.toast-dot').style.background=col||'#43e97b';
-  document.getElementById('toast-msg').textContent=msg;
-  el.classList.add('show');clearTimeout(el._t);
-  el._t=setTimeout(()=>el.classList.remove('show'),3000);
+function toast(msg, col) {
+  const el = document.getElementById('toast');
+  el.querySelector('.toast-dot').style.background = col || '#43e97b';
+  document.getElementById('toast-msg').textContent = msg;
+  el.classList.add('show'); clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 3000);
 }
 
 // ── Stats ──
-function setStats(t){
-  const w=t.trim()?t.trim().split(/\s+/).length:0;
-  document.getElementById('wc').textContent=' '+w;
-  document.getElementById('cc').textContent=' '+t.length;
-  document.getElementById('lc').textContent=' '+t.split('\n').length;
-  document.getElementById('pill').textContent=w?w+' words':'Ready';
+function setStats(t) {
+  const w = t.trim() ? t.trim().split(/\s+/).length : 0;
+  document.getElementById('wc').textContent = ' ' + w;
+  document.getElementById('cc').textContent = ' ' + t.length;
+  document.getElementById('lc').textContent = ' ' + (t ? t.split('\n').length : 0);
+  document.getElementById('pill').textContent = w ? w + ' words' : 'Ready';
+}
+
+// ── Direction ──
+function onDirectionChange() {
+  const dir = document.getElementById('dir-select').value;
+  document.getElementById('preview-wrapper').setAttribute('dir', dir);
+  document.getElementById('inp').setAttribute('dir', dir);
+  try { localStorage.setItem('ai_docx_dir', dir); } catch (_) {}
 }
 
 // ── Editor helpers ──
-function clearAll(){document.getElementById('inp').value='';onInput();toast('Cleared!','#ff6584');}
-function copyInput(){const t=document.getElementById('inp').value;if(!t)return toast('Nothing','#ff6584');navigator.clipboard.writeText(t).then(()=>toast('Copied!'));}
-function copyPlain(){navigator.clipboard.writeText(document.getElementById('preview-pane').innerText).then(()=>toast('Copied!'));}
-function wrap(a,b){
-  const ta=document.getElementById('inp'),s=ta.selectionStart,e=ta.selectionEnd;
-  ta.value=ta.value.slice(0,s)+a+ta.value.slice(s,e)+b+ta.value.slice(e);
-  ta.selectionStart=s+a.length;ta.selectionEnd=e+a.length;ta.focus();onInput();
+function clearAll() {
+  document.getElementById('inp').value = '';
+  onInput();
+  toast('Cleared!', '#ff6584');
 }
-function line(p){
-  const ta=document.getElementById('inp'),s=ta.selectionStart;
-  const ls=ta.value.lastIndexOf('\n',s-1)+1;
-  ta.value=ta.value.slice(0,ls)+p+ta.value.slice(ls);
-  ta.selectionStart=ta.selectionEnd=ls+p.length;ta.focus();onInput();
+function copyInput() {
+  const t = document.getElementById('inp').value;
+  if (!t) return toast('Nothing to copy', '#ff6584');
+  navigator.clipboard.writeText(t).then(() => toast('Copied!'));
 }
-function block(a,b){
-  const ta=document.getElementById('inp'),s=ta.selectionStart,e=ta.selectionEnd;
-  const sel=ta.value.slice(s,e),ins='\n'+a+sel+b+'\n';
-  ta.value=ta.value.slice(0,s)+ins+ta.value.slice(e);
-  ta.selectionStart=s+a.length+1;ta.selectionEnd=s+a.length+1+sel.length;ta.focus();onInput();
+function copyPlain() {
+  const txt = document.getElementById('preview-pane').innerText;
+  if (!txt.trim()) return toast('Nothing to copy', '#ff6584');
+  navigator.clipboard.writeText(txt).then(() => toast('Copied!'));
 }
-function onTab(e){if(e.key==='Tab'){e.preventDefault();wrap('  ','');}}
+function wrap(a, b) {
+  const ta = document.getElementById('inp'), s = ta.selectionStart, e = ta.selectionEnd;
+  ta.value = ta.value.slice(0, s) + a + ta.value.slice(s, e) + b + ta.value.slice(e);
+  ta.selectionStart = s + a.length; ta.selectionEnd = e + a.length; ta.focus(); onInput();
+}
+function line(p) {
+  const ta = document.getElementById('inp'), s = ta.selectionStart;
+  const ls = ta.value.lastIndexOf('\n', s - 1) + 1;
+  ta.value = ta.value.slice(0, ls) + p + ta.value.slice(ls);
+  ta.selectionStart = ta.selectionEnd = ls + p.length; ta.focus(); onInput();
+}
+function block(a, b) {
+  const ta = document.getElementById('inp'), s = ta.selectionStart, e = ta.selectionEnd;
+  const sel = ta.value.slice(s, e), ins = '\n' + a + sel + b + '\n';
+  ta.value = ta.value.slice(0, s) + ins + ta.value.slice(e);
+  ta.selectionStart = s + a.length + 1; ta.selectionEnd = s + a.length + 1 + sel.length; ta.focus(); onInput();
+}
+function onKeyDown(e) {
+  if (e.key === 'Tab') { e.preventDefault(); wrap('  ', ''); return; }
+  if ((e.ctrlKey || e.metaKey) && (e.key === 'Enter' || e.key.toLowerCase() === 's')) {
+    e.preventDefault();
+    downloadDocx();
+  }
+}
+
+// ── File upload & Drag-and-Drop ──
+function loadFileContent(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById('inp').value = String(reader.result || '');
+    const base = file.name.replace(/\.(md|markdown|txt)$/i, '');
+    if (base) document.getElementById('filename-input').value = base;
+    onInput();
+    toast('Loaded ' + file.name);
+  };
+  reader.readAsText(file);
+}
+function handleFileSelect(e) {
+  loadFileContent(e.target.files[0]);
+  e.target.value = '';
+}
+const inputPane = document.getElementById('input-pane');
+inputPane.addEventListener('dragover', (e) => { e.preventDefault(); inputPane.classList.add('drag-over'); });
+inputPane.addEventListener('dragleave', () => inputPane.classList.remove('drag-over'));
+inputPane.addEventListener('drop', (e) => {
+  e.preventDefault();
+  inputPane.classList.remove('drag-over');
+  if (e.dataTransfer.files && e.dataTransfer.files.length) {
+    loadFileContent(e.dataTransfer.files[0]);
+  }
+});
 
 // ── Preview (KaTeX in browser) ──
-function rKatex(expr,disp){
-  try{return katex.renderToString(expr.trim(),{displayMode:disp,throwOnError:false,output:'html'});}
-  catch(e){return '<span style="color:#ff6584">[Math: '+expr+']</span>';}
+function escHtml(str) {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
-function isMath(s){
-  return /[\\^_{}]|\\[a-zA-Z]|frac|sum|int|lim|sqrt|begin|vec|cdot|times|alpha|beta|gamma|sigma|nabla|partial|infty|approx|leq|geq|neq|matrix|pmatrix|bmatrix/.test(s)
-    ||/[+\-=×÷*\/]/.test(s)||/\d/.test(s)
-    ||/[a-zA-Z]\s*[+\-=*\/]/.test(s)||/[+\-=*\/]\s*[a-zA-Z]/.test(s);
+function rKatex(expr, disp) {
+  try { return katex.renderToString(expr.trim(), { displayMode: disp, throwOnError: false, output: 'html' }); }
+  catch (e) { return '<span style="color:#ff6584">[Math: ' + escHtml(expr) + ']</span>'; }
+}
+function isMath(s) {
+  return /[\\^_{}]|\\[a-zA-Z]|\b(frac|sum|int|lim|sqrt|begin|vec|cdot|times|alpha|beta|gamma|sigma|nabla|partial|infty|approx|leq|geq|neq|matrix|pmatrix|bmatrix)\b/.test(s)
+    || /[+\-=×÷*\/<>≤≥≠]/.test(s);
 }
 
-function md2html(raw){
-  if(!raw.trim())return '';
-  const V=[];
-  const sv=(type,content)=>{V.push({type,content});return'\x02'+(V.length-1)+'\x02';};
-  let s=raw;
-  s=s.replace(/```(\w*)\n?([\s\S]*?)```/g,(_,l,c)=>sv('code',{lang:l||'text',code:c.trimEnd()}));
-  s=s.replace(/\\\[([\s\S]*?)\\\]/g,(_,e)=>sv('dmath',e.trim()));
-  s=s.replace(/\$\$([\s\S]*?)\$\$/g,(_,e)=>sv('dmath',e.trim()));
-  s=s.replace(/^[ \t]*\[\n([\s\S]*?)\n[ \t]*\][ \t]*$/gm,(_,e)=>sv('dmath',e.trim()));
-  s=s.replace(/^[ \t]*\[[ \t]*([^\]\n]{1,300})[ \t]*\][ \t]*$/gm,(_,e)=>{
-    const inner=e.trim();
-    if(inner&&!inner.startsWith('http')&&!_.includes('](')&&isMath(inner))return sv('dmath',inner);
+function md2html(raw) {
+  raw = raw.replace(/\r\n?/g, '\n');
+  if (!raw.trim()) return '';
+  const V = [];
+  const sv = (type, content) => { V.push({ type, content }); return '\x02' + (V.length - 1) + '\x02'; };
+  let s = raw;
+  s = s.replace(/```(\w*)\n?([\s\S]*?)```/g, (_, l, c) => sv('code', { lang: l || 'text', code: c.trimEnd() }));
+  s = s.replace(/\\\[([\s\S]*?)\\\]/g, (_, e) => sv('dmath', e.trim()));
+  s = s.replace(/\$\$([\s\S]*?)\$\$/g, (_, e) => sv('dmath', e.trim()));
+  s = s.replace(/^[ \t]*\[\s*\n([\s\S]*?)\n[ \t]*\][ \t]*$/gm, (_, e) => sv('dmath', e.trim()));
+  s = s.replace(/^[ \t]*\[[ \t]*([^\]\n]{1,300})[ \t]*\][ \t]*$/gm, (_, e) => {
+    const inner = e.trim();
+    if (inner && !inner.startsWith('http') && !_.includes('](') && isMath(inner)) return sv('dmath', inner);
     return _;
   });
-  s=s.replace(/\\\(((?:[^\\]|\\[^)])*?)\\\)/g,(_,e)=>sv('imath',e.trim()));
-  s=s.replace(/\$(?!\s)((?:[^$\n\\]|\\.)+?)(?<!\s)\$/g,(_,e)=>sv('imath',e.trim()));
-  s=s.replace(/`([^`\n]+?)`/g,(_,c)=>sv('ic',c));
-  s=s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  s=s.replace(/~~((?:[^\x02~]|\x02\d+\x02)+?)~~/g,'<s>$1</s>')
-     .replace(/\*\*\*((?:[^\x02*]|\x02\d+\x02)+?)\*\*\*/g,'<strong><em>$1</em></strong>')
-     .replace(/\*\*((?:[^\x02*]|\x02\d+\x02)+?)\*\*/g,'<strong>$1</strong>')
-     .replace(/\*([^*\n\x02]+?)\*/g,'<em>$1</em>');
-  function ri(str){
-    return str.replace(/\x02(\d+)\x02/g,(_,i)=>{
-      const it=V[+i];if(!it)return'';
-      if(it.type==='imath')return'<span>'+rKatex(it.content,false)+'</span>';
-      if(it.type==='ic')return'<code>'+it.content+'</code>';
-      if(it.type==='dmath')return'<div class="katex-block-wrap">'+rKatex(it.content,true)+'</div>';
-      if(it.type==='code'){const ec=it.content.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');return'<pre><code>'+ec+'</code></pre>';}
-      return'';
+  s = s.replace(/\\\(((?:[^\\]|\\[^)])*?)\\\)/g, (_, e) => sv('imath', e.trim()));
+  s = s.replace(/\$(?!\s)((?:[^$\n\\]|\\.)+?)(?<!\s)\$/g, (_, e) => sv('imath', e.trim()));
+  s = s.replace(/`([^`\n]+?)`/g, (_, c) => sv('ic', c));
+  s = escHtml(s);
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) =>
+    `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`
+  );
+  s = s.replace(/~~((?:[^\x02~]|\x02\d+\x02)+?)~~/g, '<s>$1</s>')
+       .replace(/\*\*\*((?:[^\x02*]|\x02\d+\x02)+?)\*\*\*/g, '<strong><em>$1</em></strong>')
+       .replace(/\*\*((?:[^\x02*]|\x02\d+\x02)+?)\*\*/g, '<strong>$1</strong>')
+       .replace(/\*([^*\n\x02]+?)\*/g, '<em>$1</em>');
+  function ri(str) {
+    return str.replace(/\x02(\d+)\x02/g, (_, i) => {
+      const it = V[+i]; if (!it) return '';
+      if (it.type === 'imath') return '<span>' + rKatex(it.content, false) + '</span>';
+      if (it.type === 'ic') return '<code>' + escHtml(it.content) + '</code>';
+      if (it.type === 'dmath') return '<div class="katex-block-wrap">' + rKatex(it.content, true) + '</div>';
+      if (it.type === 'code') return '<pre><code>' + escHtml(it.content.code) + '</code></pre>';
+      return '';
     });
   }
-  const lines=s.split('\n'),out=[];let i=0;
-  while(i<lines.length){
-    const ln=lines[i],lt=ln.trim();
-    const vm=lt.match(/^\x02(\d+)\x02$/);
-    if(vm){
-      const it=V[+vm[1]];
-      if(!it){i++;continue;}
-      if(it.type==='code'){const ec=it.content.code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');out.push('<pre><code>'+ec+'</code></pre>');}
-      else if(it.type==='dmath')out.push('<div class="katex-block-wrap">'+rKatex(it.content,true)+'</div>');
+  const lines = s.split('\n'), out = []; let i = 0;
+  while (i < lines.length) {
+    const ln = lines[i], lt = ln.trim();
+    const vm = lt.match(/^\x02(\d+)\x02$/);
+    if (vm) {
+      const it = V[+vm[1]];
+      if (!it) { i++; continue; }
+      if (it.type === 'code') out.push('<pre><code>' + escHtml(it.content.code) + '</code></pre>');
+      else if (it.type === 'dmath') out.push('<div class="katex-block-wrap">' + rKatex(it.content, true) + '</div>');
       else out.push(ri(lt));
-      i++;continue;
+      i++; continue;
     }
-    const hm=lt.match(/^(#{1,4}) (.+)/);
-    if(hm){out.push('<h'+hm[1].length+'>'+ri(hm[2])+'</h'+hm[1].length+'>');i++;continue;}
-    if(/^---+$/.test(lt)){out.push('<hr>');i++;continue;}
-    if(/^(&gt;|>) /.test(lt)){out.push('<blockquote>'+ri(lt.replace(/^(&gt;|>) /,''))+'</blockquote>');i++;continue;}
-    if(ln.includes('|')&&i+1<lines.length&&/^\|?[\s\-:|]+\|/.test(lines[i+1])){
-      const ths=ln.split('|').filter(c=>c.trim()).map(c=>'<th>'+ri(c.trim())+'</th>').join('');
-      i+=2;let rows='';
-      while(i<lines.length&&lines[i].includes('|')){
-        const tds=lines[i].split('|').filter(c=>c.trim()).map(c=>'<td>'+ri(c.trim())+'</td>').join('');
-        rows+='<tr>'+tds+'</tr>';i++;
+    const hm = lt.match(/^(#{1,4}) (.+)/);
+    if (hm) { out.push('<h' + hm[1].length + '>' + ri(hm[2]) + '</h' + hm[1].length + '>'); i++; continue; }
+    if (/^---+$/.test(lt)) { out.push('<hr>'); i++; continue; }
+    if (/^(&gt;|>) /.test(lt)) { out.push('<blockquote>' + ri(lt.replace(/^(&gt;|>) /, '')) + '</blockquote>'); i++; continue; }
+    if (ln.includes('|') && i + 1 < lines.length && /^\|?[\s\-:|]+\|/.test(lines[i + 1])) {
+      const splitRow = (row) => row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|');
+      const ths = splitRow(ln).map(c => '<th>' + ri(c.trim()) + '</th>').join('');
+      i += 2; let rows = '';
+      while (i < lines.length && lines[i].includes('|')) {
+        const tds = splitRow(lines[i]).map(c => '<td>' + ri(c.trim()) + '</td>').join('');
+        rows += '<tr>' + tds + '</tr>'; i++;
       }
-      out.push('<table><thead><tr>'+ths+'</tr></thead><tbody>'+rows+'</tbody></table>');continue;
+      out.push('<table><thead><tr>' + ths + '</tr></thead><tbody>' + rows + '</tbody></table>'); continue;
     }
-    if(/^[-*+] /.test(lt)){
-      let items='';
-      while(i<lines.length&&/^[-*+] /.test(lines[i].trim())){items+='<li>'+ri(lines[i].trim().slice(2))+'</li>';i++;}
-      out.push('<ul>'+items+'</ul>');continue;
+    if (/^[-*+] /.test(lt)) {
+      let items = '';
+      while (i < lines.length && /^[-*+] /.test(lines[i].trim())) { items += '<li>' + ri(lines[i].trim().slice(2)) + '</li>'; i++; }
+      out.push('<ul>' + items + '</ul>'); continue;
     }
-    if(/^\d+\. /.test(lt)){
-      let items='';
-      while(i<lines.length&&/^\d+\. /.test(lines[i].trim())){items+='<li>'+ri(lines[i].trim().replace(/^\d+\. /,''))+'</li>';i++;}
-      out.push('<ol>'+items+'</ol>');continue;
+    if (/^\d+\. /.test(lt)) {
+      let items = '';
+      while (i < lines.length && /^\d+\. /.test(lines[i].trim())) { items += '<li>' + ri(lines[i].trim().replace(/^\d+\. /, '')) + '</li>'; i++; }
+      out.push('<ol>' + items + '</ol>'); continue;
     }
-    if(!lt){out.push('');i++;continue;}
-    out.push('<p>'+ri(ln)+'</p>');i++;
+    if (!lt) { out.push(''); i++; continue; }
+    out.push('<p>' + ri(ln) + '</p>'); i++;
   }
   return out.join('\n');
 }
 
-function onInput(){
-  const text=document.getElementById('inp').value;
+function onInput() {
+  const text = document.getElementById('inp').value;
+  try { localStorage.setItem('ai_docx_draft', text); } catch (_) {}
   setStats(text);
-  const pane=document.getElementById('preview-pane');
-  if(!text.trim()){
-    pane.innerHTML='<div class="empty-state"><svg width="38" height="38" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>Preview appears here</div>';
+  const pane = document.getElementById('preview-pane');
+  if (!text.trim()) {
+    pane.innerHTML = '<div class="empty-state"><svg width="38" height="38" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>Preview appears here</div>';
     return;
   }
-  pane.innerHTML=md2html(text);
+  pane.innerHTML = md2html(text);
 }
 
 // ── Download DOCX via Pandoc server ──
-async function downloadDocx(){
-  const text=document.getElementById('inp').value.trim();
-  if(!text){toast('⚠️ Nothing to convert','#ff6584');return;}
+async function downloadDocx() {
+  const text = document.getElementById('inp').value.trim();
+  if (!text) { toast('⚠️ Nothing to convert', '#ff6584'); return; }
 
-  const pill=document.getElementById('pill');
-  const btn=document.getElementById('dl-btn');
-  pill.textContent='Converting…';
-  btn.disabled=true;
+  const pill = document.getElementById('pill');
+  const btn = document.getElementById('dl-btn');
+  const filename = (document.getElementById('filename-input').value || 'ai-output').trim();
+  const direction = document.getElementById('dir-select').value;
+  const toc = document.getElementById('toc-check').checked;
 
-  try{
-    const res=await fetch(SERVER+'/convert',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({markdown:text}),
-      signal:AbortSignal.timeout(30000),
+  pill.textContent = 'Converting…';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch(SERVER + '/convert', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ markdown: text, filename, direction, toc }),
+      signal: AbortSignal.timeout(30000),
     });
 
-    if(!res.ok){
-      const err=await res.json().catch(()=>({error:'Server error '+res.status}));
-      throw new Error(err.error||'Conversion failed');
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ error: 'Server error ' + res.status }));
+      throw new Error(err.error || 'Conversion failed');
     }
 
-    const blob=await res.blob();
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url;a.download='ai-output.docx';
-    document.body.appendChild(a);a.click();document.body.removeChild(a);
-    setTimeout(()=>URL.revokeObjectURL(url),5000);
-    toast('✅ DOCX downloaded — perfect math in Word!');
-    pill.textContent='Downloaded ✓';
-  }catch(err){
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const dlName = filename.replace(/\.docx$/i, '') + '.docx';
+    a.href = url; a.download = dlName;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    toast('✅ ' + dlName + ' downloaded!');
+    pill.textContent = 'Downloaded ✓';
+  } catch (err) {
     console.error(err);
-    toast('❌ '+err.message,'#ff6584');
-    pill.textContent='Error';
-    // Re-check server
+    toast('❌ ' + err.message, '#ff6584');
+    pill.textContent = 'Error';
     checkServer();
-  }finally{
-    btn.disabled=false;
+  } finally {
+    btn.disabled = false;
   }
 }
 
 // ── Sample ──
-function loadSample(){
-  document.getElementById('inp').value=`# Mathematics and Code
+function loadSample() {
+  document.getElementById('inp').value = `# Mathematics and Code
 
 ## 1. Basic Operations
 
@@ -459,43 +556,15 @@ $$f(x) = x^2 + 2x + 1$$
 
 If $x = 5$ then $f(5) = 5^2 + 2(5) + 1 = 36$
 
-## 3. Sequences
-
-A sequence $a_n = n^2$ for $n = 1,2,3,4,5$ gives $1, 4, 9, 16, 25$
-
-## 4. Calculus
+## 3. Calculus & Statistics
 
 Derivative definition:
 
 $$f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}$$
 
-## 5. Gradient Descent
-
-Update rule:
-
-$$x_{new} = x_{old} - \\alpha f'(x)$$
-
-Where $\\alpha$ is the learning rate.
-
-## 6. Statistics
-
 Mean:
 
 $$\\mu = \\frac{1}{n} \\sum_{i=1}^{n} x_i$$
-
-Variance:
-
-$$\\sigma^2 = \\frac{1}{n} \\sum_{i=1}^{n} (x_i - \\mu)^2$$
-
-## 7. Neural Network
-
-Neuron output:
-
-$$z = w_1 x_1 + w_2 x_2 + b$$
-
-Sigmoid activation:
-
-$$\\sigma(z) = \\frac{1}{1 + e^{-z}}$$
 
 ## Code Example
 
@@ -507,9 +576,7 @@ def sigmoid(z):
 
 x = np.array([1, 2])
 w = np.array([0.5, -0.3])
-b = 0.1
-z = np.dot(w, x) + b
-print(sigmoid(z))
+print(sigmoid(np.dot(w, x) + 0.1))
 \`\`\`
 
 | Format | Example | Renders |
@@ -520,7 +587,25 @@ print(sigmoid(z))
   onInput();
 }
 
-setStats('');
+// ── Restore saved state ──
+(function init() {
+  try {
+    const savedTheme = localStorage.getItem('ai_docx_theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
+    const savedDir = localStorage.getItem('ai_docx_dir');
+    if (savedDir && ['ltr', 'rtl', 'auto'].includes(savedDir)) {
+      document.getElementById('dir-select').value = savedDir;
+      onDirectionChange();
+    }
+    const savedDraft = localStorage.getItem('ai_docx_draft');
+    if (savedDraft) {
+      document.getElementById('inp').value = savedDraft;
+      onInput();
+      return;
+    }
+  } catch (_) {}
+  setStats('');
+})();
 </script>
 </body>
 </html>
